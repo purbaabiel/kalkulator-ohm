@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Hukum Ohm</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #101827, #1e3a5f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            background: #ffffff;
+            color: #1e293b;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1e3a5f;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .formula {
+            background: #eaf3ff;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #1e40af;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .reset {
+            background: #64748b;
+            margin-top: 10px;
+        }
+
+        .reset:hover {
+            background: #475569;
+        }
+
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #dcfce7;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #166534;
+            margin-bottom: 8px;
+        }
+
+        .result p {
+            font-size: 25px;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚡ Kalkulator Ohm</h1>
+
+    <p class="subtitle">
+        Kalkulator Hukum Ohm - Fisika Dasar
+    </p>
+
+    <div class="formula">
+        V = I × R
+    </div>
+
+    <label for="mode">Pilih perhitungan:</label>
+
+    <select id="mode" onchange="ubahMode()">
+        <option value="V">Menghitung Tegangan (V)</option>
+        <option value="I">Menghitung Arus (I)</option>
+        <option value="R">Menghitung Hambatan (R)</option>
+    </select>
+
+    <div id="input1">
+        <label id="label1">Arus (Ampere)</label>
+        <input type="number" id="nilai1" placeholder="Masukkan nilai arus">
+    </div>
+
+    <div id="input2">
+        <label id="label2">Hambatan (Ohm)</label>
+        <input type="number" id="nilai2" placeholder="Masukkan nilai hambatan">
+    </div>
+
+    <button onclick="hitung()">HITUNG</button>
+    <button class="reset" onclick="resetKalkulator()">RESET</button>
+
+    <div class="result" id="hasil">
+        <h3>Hasil Perhitungan</h3>
+        <p id="nilaiHasil">0</p>
+        <span id="keterangan"></span>
+    </div>
+
+    <div class="error" id="pesanError"></div>
+
+    <div class="footer">
+        Dibuat dengan HTML, CSS, dan JavaScript
+    </div>
+
+</div>
+
+<script>
+
+function ubahMode() {
+
+    const mode = document.getElementById("mode").value;
+
+    const label1 = document.getElementById("label1");
+    const label2 = document.getElementById("label2");
+
+    const nilai1 = document.getElementById("nilai1");
+    const nilai2 = document.getElementById("nilai2");
+
+    if (mode === "V") {
+        label1.innerText = "Arus (Ampere)";
+        label2.innerText = "Hambatan (Ohm)";
+        nilai1.placeholder = "Masukkan arus";
+        nilai2.placeholder = "Masukkan hambatan";
+    }
+
+    else if (mode === "I") {
+        label1.innerText = "Tegangan (Volt)";
+        label2.innerText = "Hambatan (Ohm)";
+        nilai1.placeholder = "Masukkan tegangan";
+        nilai2.placeholder = "Masukkan hambatan";
+    }
+
+    else if (mode === "R") {
+        label1.innerText = "Tegangan (Volt)";
+        label2.innerText = "Arus (Ampere)";
+        nilai1.placeholder = "Masukkan tegangan";
+        nilai2.placeholder = "Masukkan arus";
+    }
+
+    document.getElementById("hasil").style.display = "none";
+    document.getElementById("pesanError").innerText = "";
+}
+
+function hitung() {
+
+    const mode = document.getElementById("mode").value;
+
+    const a = parseFloat(document.getElementById("nilai1").value);
+    const b = parseFloat(document.getElementById("nilai2").value);
+
+    const hasil = document.getElementById("hasil");
+    const nilaiHasil = document.getElementById("nilaiHasil");
+    const keterangan = document.getElementById("keterangan");
+    const pesanError = document.getElementById("pesanError");
+
+    hasil.style.display = "none";
+    pesanError.innerText = "";
+
+    if (
+        document.getElementById("nilai1").value === "" ||
+        document.getElementById("nilai2").value === "" ||
+        !Number.isFinite(a) ||
+        !Number.isFinite(b)
+    ) {
+        pesanError.innerText = "Harap isi kedua nilai dengan angka yang valid!";
+        return;
+    }
+
+    if (a < 0 || b < 0) {
+        pesanError.innerText = "Nilai tidak boleh negatif!";
+        return;
+    }
+
+    let hasilHitung;
+    let satuan;
+    let nama;
+
+    if (mode === "V") {
+
+        hasilHitung = a * b;
+        satuan = "Volt (V)";
+        nama = "Tegangan";
+
+    }
+
+    else if (mode === "I") {
+
+        if (b === 0) {
+            pesanError.innerText = "Hambatan tidak boleh nol!";
+            return;
+        }
+
+        hasilHitung = a / b;
+        satuan = "Ampere (A)";
+        nama = "Arus listrik";
+
+    }
+
+    else if (mode === "R") {
+
+        if (b === 0) {
+            pesanError.innerText = "Arus tidak boleh nol!";
+            return;
+        }
+
+        hasilHitung = a / b;
+        satuan = "Ohm (Ω)";
+        nama = "Hambatan";
+
+    }
+
+    nilaiHasil.innerText =
+        Number(hasilHitung.toFixed(6)).toString() + " " + satuan;
+
+    keterangan.innerText = nama;
+
+    hasil.style.display = "block";
+
+}
+
+function resetKalkulator() {
+
+    document.getElementById("nilai1").value = "";
+    document.getElementById("nilai2").value = "";
+
+    document.getElementById("hasil").style.display = "none";
+
+    document.getElementById("pesanError").innerText = "";
+
+    document.getElementById("mode").value = "V";
+
+    ubahMode();
+
+}
+
+</script>
+
+</body>
+</html>
